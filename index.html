@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: sans-serif; background: #f0f2f5; margin: 20px; }
+  .dashboard { display: flex; flex-direction: column; gap: 20px; }
+  .kpi-cards { display: flex; gap: 20px; }
+  .card { background: white; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .main-content { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; gap: 20px; }
+  .chart, .log { flex: 1; min-height: 200px; padding: 10px; }
+  canvas { width: 100% !important; height: auto !important; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+  <div class="kpi-cards">
+    <div class="card"><h3>Pendapatan Bersih</h3><p>$12,450</p></div>
+    <div class="card"><h3>ROI</h3><p>24%</p></div>
+    <div class="card"><h3>Lead Aktif</h3><p>48</p></div>
+  </div>
+  
+  <div class="main-content">
+    <div class="chart">
+      <h4>Grafik Pendapatan</h4>
+      <canvas id="revenueChart"></canvas>
+    </div>
+    <div class="log">
+      <h4>Aktivitas Agen</h4>
+      <p>Sistem aktif</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('revenueChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+      datasets: [{
+        label: 'Pendapatan ($)',
+        data: [1200, 1900, 3000, 5000, 2450],
+        borderColor: '#007bff',
+        tension: 0.4
+      }]
+    },
+    options: { responsive: true }
+  });
+</script>
+
+</body>
+</html>
